@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 16:00:34 by iamessag          #+#    #+#             */
-/*   Updated: 2025/12/30 16:19:35 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/01 20:58:42 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	push_back(t_stack *stack, t_element *elem)
 }
 
 void s(t_stack *stack) {
-	if (!stack->first->next)
+	if (!stack || !stack->first || !stack->first->next)
 		return ;
 	
 	t_element *one = stack->first;
@@ -69,6 +69,11 @@ void s(t_stack *stack) {
 
 	two->next = one;
 	two->prev = NULL;
+
+	if (one->next)
+        one->next->prev = one;
+    else
+        stack->last = one;
 
 	stack->first = two;
 }
@@ -97,4 +102,38 @@ void	push(t_stack *a, t_stack *b)
 		a->last = node;
 	a->first = node;
 	a->size++;
+}
+void rotate(t_stack *stack)
+{
+	if (!stack || !stack->first || stack->size < 2)
+		return;
+
+	t_element *first = stack->first;
+	t_element *second = stack->first->next;
+
+	second->prev = NULL;
+	first->next = NULL;
+
+	first->prev = stack->last;
+	stack->last->next = first;
+
+	stack->last = first;
+	stack->first = second;
+}
+void reverse_rotate(t_stack *stack)
+{
+	if (!stack || !stack->first || stack->size < 2)
+		return;
+	
+	t_element *last = stack->last;
+	t_element *second_to_last = stack->last->prev;
+	
+	second_to_last->next = NULL;
+	last->prev = NULL;
+	
+	last->next = stack->first;
+	stack->first->prev = last;
+	
+	stack->first = last;
+	stack->last = second_to_last;
 }

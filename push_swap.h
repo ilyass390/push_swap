@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2025/12/30 18:15:43 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/01 20:59:50 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,6 @@ t_element	*create_element(int value);
 void	push_back(t_stack *stack, t_element *elem);
 void s(t_stack *stack);
 void	push(t_stack *a, t_stack *b);
-
+void reverse_rotate(t_stack *stack);
+void rotate(t_stack *stack);
 #endif 

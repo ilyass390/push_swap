@@ -3,25 +3,57 @@
 #include "push_swap.h"
 #include <stdlib.h>
 
-int is_valide(char *av[])
-{
-	int i;
 
-	i = 0;
-	while (av[1][i])
-	{	
-		while(av[1][i] == ' ' && av[1][i])
-			i++;
-		if((av[1][i] == '-' || av[1][i] == '+'))
-			i++;
-		if(!ft_isdigit(av[1][i]) || av[1][i] != '\0')
-			return 0;
-		while (ft_isdigit(av[1][i]) )
-			i++;
-		if(av[1][i] != ' ' && av[1][i] != '\0')
-			return 0;
-	}
-	return 1;
+int is_empty(char *str)
+{
+    int i = 0;
+    
+    if (!str || str[0] == '\0')
+        return 1;
+    while (str[i])
+    {
+        if (str[i] != ' ')
+            return 0;
+        i++;
+    }
+    return 1;
+}
+
+int is_valid_string(char *str)
+{
+    int i = 0;
+    
+    while (str[i])
+    {
+        while (str[i] == ' ')
+            i++;
+        if (str[i] == '\0')
+            break;
+        if (str[i] == '-' || str[i] == '+')
+            i++;
+        if (!ft_isdigit(str[i]))
+            return 0;
+        while (ft_isdigit(str[i]))
+            i++;
+        if (str[i] != ' ' && str[i] != '\0')
+            return 0;
+    }
+    return 1;
+}
+
+int is_valide(int ac, char *av[])
+{
+    int j = 1;
+    
+    while (j < ac)
+    {
+        if (is_empty(av[j]))
+            return 0;
+        if (!is_valid_string(av[j]))
+            return 0;
+        j++;
+    }
+    return 1;
 }
 
 int	main(int ac, char *av[])
@@ -29,7 +61,7 @@ int	main(int ac, char *av[])
 	if(ac < 2)
 		return (0);
 	
-	if(is_valide(av))
+	if(is_valide(ac, av))
 		printf("valide");
 	else
 		printf("not valide");
