@@ -6,20 +6,19 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 17:39:07 by iamessag          #+#    #+#             */
-/*   Updated: 2025/12/30 18:02:40 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/05 22:08:12 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-long long	ft_atol(const char *str)
+int	ft_atol(const char *str, long *res)
 {
-	long long	res;
-	int		sign;
-	int		i;
+	int	sign;
+	int	i;
 
 	i = 0;
-	res = 0;
+	*res = 0;
 	sign = 1;
 	while (ft_isspace(str[i]))
 		i++;
@@ -31,8 +30,12 @@ long long	ft_atol(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		res = (res * 10) + (str[i] - '0');
+		*res = (*res * 10) + (str[i] - '0');
+		if ((*res > 2147483648) || (*res == 2147483648 && sign == 1))
+			return (0);
 		i++;
 	}
-	return (res * sign);
+	*res = *res * sign;
+	return (1);
 }
+

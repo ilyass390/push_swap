@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 16:00:22 by iamessag          #+#    #+#             */
-/*   Updated: 2025/12/30 18:15:22 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/05 22:04:47 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ size_t	ft_strlen(const char *str)
 {
 	size_t	i;
 
-	if(!str)
+	if (!str)
 		return (0);
 	i = 0;
 	while (str[i])
@@ -64,7 +64,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (ft_strdup(s2));
 	if (!s2)
 		return (ft_strdup(s1));
-	if(!s1 && !s2)
+	if (!s1 && !s2)
 		return (NULL);
 	res = ft_calloc((ft_strlen(s1) + ft_strlen(s2) + 1), sizeof(char));
 	if (!res)
@@ -145,4 +145,9 @@ int	ft_isspace(int c)
 int	ft_isdigit(int c)
 {
 	return (c >= '0' && c <= '9');
+}
+void	error_exit(void)
+{
+	write(2, "Error\n", 6);
+	exit(1);
 }
