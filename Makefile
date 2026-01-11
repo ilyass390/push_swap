@@ -3,7 +3,8 @@ FLAGS = -Wall -Wextra -Werror
 HEADER = push_swap.h 
 NAME = push_swap
 SRC = main.c stack_functions.c ./utils/ft_atol.c \
-		./utils/ft_split.c ./utils/utils.c
+		./utils/ft_split.c ./utils/utils.c parsing.c \
+		algo.c
 OBJ = $(SRC:.c=.o)
 
 
