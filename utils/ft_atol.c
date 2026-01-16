@@ -38,4 +38,3 @@ int	ft_atol(const char *str, long *res)
 	*res = *res * sign;
 	return (1);
 }
-

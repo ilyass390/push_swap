@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 16:00:34 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/01 20:58:42 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/13 18:21:37 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_stack	*create_stack(void)
 {
 	t_stack	*stack;
 
-	stack = malloc(sizeof(stack));
+	stack = malloc(sizeof(t_stack));
 	if (!stack)
 		return (NULL);
 	stack->first = NULL;

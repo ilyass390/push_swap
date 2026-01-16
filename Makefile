@@ -4,7 +4,7 @@ HEADER = push_swap.h
 NAME = push_swap
 SRC = main.c stack_functions.c ./utils/ft_atol.c \
 		./utils/ft_split.c ./utils/utils.c parsing.c \
-		algo.c
+		algo.c operations.c
 OBJ = $(SRC:.c=.o)
 
 
