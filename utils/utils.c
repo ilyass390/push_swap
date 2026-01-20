@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 16:00:22 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/16 16:04:24 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/17 12:47:52 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,4 +160,19 @@ void	free_split(char **split)
 	while (split[i])
 		free(split[i++]);
 	free(split);
+}
+
+void	free_stacks(t_stack *stack)
+{
+	t_element	*ele;
+	t_element	*tmp;
+
+	ele = stack->first;
+	while (ele)
+	{
+		tmp = ele->next;
+		free(ele);
+		ele = tmp;
+	}
+	free(stack);
 }

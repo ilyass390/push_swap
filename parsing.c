@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 22:44:40 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/08 23:25:12 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/17 17:51:12 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,45 +96,8 @@ void	process_number(t_stack *stack, char *str, char **split)
 	if (check_duplicate(stack, res))
 	{
 		free_split(split);
+		free_stacks(stack);
 		error_exit();
 	}
 	push_back(stack, create_element((int)res));
-}
-
-void	process_argument(t_stack *stack, char *arg)
-{
-	char	**split_args;
-	int		k;
-
-	split_args = ft_split(arg, ' ');
-	if (!split_args)
-		error_exit();
-	k = 0;
-	while (split_args[k])
-	{
-		process_number(stack, split_args[k], split_args);
-		k++;
-	}
-	free_split(split_args);
-}
-
-t_stack	*parse_and_fill_stack(int ac, char **av)
-{
-	t_stack	*stack;
-	int		i;
-
-	if (ac < 2)
-		return (NULL);
-	if (!is_valid(ac, av))
-		error_exit();
-	stack = create_stack();
-	if (!stack)
-		error_exit();
-	i = 1;
-	while (i < ac)
-	{
-		process_argument(stack, av[i]);
-		i++;
-	}
-	return (stack);
 }

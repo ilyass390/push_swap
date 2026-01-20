@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 10:46:40 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/16 19:08:06 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/20 04:37:27 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -252,45 +252,41 @@ int	*get_circular_lis(t_stack *stack, int *lis_length, int *rotation_needed)
 	return (in_lis);
 }
 
-
-int *build_lis_mark(t_stack *a, int *in_lis)
+int	*build_lis_mark(t_stack *a, int *in_lis)
 {
-    int *lis_mark;
-    t_element *tmp;
-    int i;
+	int			*lis_mark;
+	t_element	*tmp;
+	int			i;
 
-    lis_mark = malloc(sizeof(int) * a->size);
-    if (!lis_mark)
-        return (NULL);
-
-    i = 0;
-    while (i < (int)a->size)
-        lis_mark[i++] = 0;
-
-    tmp = a->first;
-    i = 0;
-    while (tmp)
-    {
-        if (in_lis[i])
-            lis_mark[tmp->index] = 1;
-        tmp = tmp->next;
-        i++;
-    }
-    return (lis_mark);
+	lis_mark = malloc(sizeof(int) * a->size);
+	if (!lis_mark)
+		return (NULL);
+	i = 0;
+	while (i < (int)a->size)
+		lis_mark[i++] = 0;
+	tmp = a->first;
+	i = 0;
+	while (tmp)
+	{
+		if (in_lis[i])
+			lis_mark[tmp->index] = 1;
+		tmp = tmp->next;
+		i++;
+	}
+	return (lis_mark);
 }
 
-void push_non_lis_to_b(t_stack *a, t_stack *b, int *lis_mark)
+void	push_non_lis_to_b(t_stack *a, t_stack *b, int *lis_mark)
 {
-    int size;
-    int pushed;
-	int mid;
-    size = a->size;
-    pushed = 0;
+	int	size;
+	int	pushed;
+	int	mid;
 
-    while (pushed < size)
-    {
-        mid = a->size / 2;
-
+	size = a->size;
+	pushed = 0;
+	while (pushed < size)
+	{
+		mid = a->size / 2;
 		if (!lis_mark[a->first->index])
 		{
 			pb(a, b);
@@ -299,10 +295,9 @@ void push_non_lis_to_b(t_stack *a, t_stack *b, int *lis_mark)
 		}
 		else
 			ra(a);
-        pushed++;
-    }
+		pushed++;
+	}
 }
-
 
 int	find_target_position(t_stack *a, int value)
 {
@@ -408,9 +403,8 @@ int	find_cheapest_element(t_stack *a, t_stack *b, t_cost *cheapest_cost)
 	{
 		cost = calculate_cost(a, b, pos, tmp->value);
 		if (cost.total < cheapest_cost->total
-		|| (cost.total == cheapest_cost->total
-			&& cost.use_rr != 0
-			&& cheapest_cost->use_rr == 0))
+			|| (cost.total == cheapest_cost->total && cost.use_rr != 0
+				&& cheapest_cost->use_rr == 0))
 		{
 			*cheapest_cost = cost;
 			cheapest_pos = pos;
@@ -523,11 +517,10 @@ void	rotate_to_min(t_stack *a)
 		}
 	}
 }
-
 int	is_sorted(t_stack *a)
 {
 	t_element	*tmp;
-
+	
 	tmp = a->first;
 	while (tmp && tmp->next)
 	{
@@ -543,13 +536,11 @@ void	sort_2(t_stack *a)
 	if (a->first->index > a->first->next->index)
 		sa(a);
 }
-
 void	sort_3(t_stack *a)
 {
 	int	x;
 	int	y;
 	int	z;
-
 	x = a->first->index;
 	y = a->first->next->index;
 	z = a->last->index;
@@ -571,26 +562,26 @@ void	sort_3(t_stack *a)
 		rra(a);
 }
 
-int get_min_pos(t_stack *a)
+int	get_min_pos(t_stack *a)
 {
-	t_element *tmp;
-    int pos;
-    int min_pos;
-    int min_index;
+	t_element	*tmp;
+	int			pos;
+	int			min_pos;
+	int			min_index;
 
-    tmp = a->first;
-    min_index = tmp->index;
-    min_pos = 0;
-    pos = 0;
-    while (tmp)
-    {
-        if (tmp->index < min_index)
-        {
-            min_index = tmp->index;
-            min_pos = pos;
-        }
-        tmp = tmp->next;
-        pos++;
+	tmp = a->first;
+	min_index = tmp->index;
+	min_pos = 0;
+	pos = 0;
+	while (tmp)
+	{
+		if (tmp->index < min_index)
+		{
+			min_index = tmp->index;
+			min_pos = pos;
+		}
+		tmp = tmp->next;
+		pos++;
 	}
 	return (min_pos);
 }
@@ -598,17 +589,23 @@ int get_min_pos(t_stack *a)
 void push_min_to_b(t_stack *a, t_stack *b)
 {
     int min_pos;
+    int rotations;
 
     min_pos = get_min_pos(a);
     if (min_pos <= (int)a->size / 2)
-        while (min_pos--)
+    {
+        rotations = min_pos;
+        while (rotations--)
             ra(a);
+    }
     else
-        while (min_pos++ < (int)a->size)
+    {
+        rotations = (int)a->size - min_pos;
+        while (rotations--)
             rra(a);
+    }
     pb(a, b);
 }
-
 
 void	sort_5(t_stack *a, t_stack *b)
 {

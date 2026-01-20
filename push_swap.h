@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/16 18:02:56 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/17 12:48:09 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ void					process_number(t_stack *stack, char *str, char **split);
 void					process_argument(t_stack *stack, char *arg);
 t_stack					*parse_and_fill_stack(int ac, char **av);
 void					free_split(char **split);
+void					free_stacks(t_stack *stack);
 
 void					assign_indices(t_stack *stack);
 int						*alocate_arrays(size_t size, int **lis_len,
@@ -79,7 +80,8 @@ void					find_best_rotation(t_stack *stack, int *best_rot,
 							int **best_in_lis, int *best_len);
 int						*get_circular_lis(t_stack *stack, int *lis_length,
 							int *rotation_needed);
-void push_non_lis_to_b(t_stack *a, t_stack *b, int *lis_mark);
+void					push_non_lis_to_b(t_stack *a, t_stack *b,
+							int *lis_mark);
 int						find_target_position(t_stack *a, int value);
 t_cost					calculate_cost(t_stack *a, t_stack *b, int pos_in_b,
 							int value);
@@ -88,12 +90,12 @@ int						find_cheapest_element(t_stack *a, t_stack *b,
 void					execute_move(t_stack *a, t_stack *b, t_cost cost);
 void					push_all_back_to_a(t_stack *a, t_stack *b);
 void					rotate_to_min(t_stack *a);
-void	sort_5(t_stack *a, t_stack *b);
-void	push_min_to_b(t_stack *a, t_stack *b);
-void	sort_3(t_stack *a);
-void	sort_2(t_stack *a);
-int	is_sorted(t_stack *a);
-int *build_lis_mark(t_stack *a, int *in_lis);
+void					sort_5(t_stack *a, t_stack *b);
+void					push_min_to_b(t_stack *a, t_stack *b);
+void					sort_3(t_stack *a);
+void					sort_2(t_stack *a);
+int						is_sorted(t_stack *a);
+int						*build_lis_mark(t_stack *a, int *in_lis);
 
 t_stack					*create_stack(void);
 t_element				*create_element(int value);
