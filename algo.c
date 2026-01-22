@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 10:46:40 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/20 04:37:27 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/22 16:10:16 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,17 +72,10 @@ int	get_max_index(int *lis_len, int size)
 	}
 	return (max_index);
 }
-
-int	*calculate_lis_from_indices(int *indices, int size, int *lis_length)
+void	initialize_lis_arrays(int *lis_len, int *previous, int *in_lis, int size)
 {
-	int	*lis_len;
-	int	*previous;
-	int	*in_lis;
 	int	i;
-	int	j;
 
-	if (!alocate_arrays(size, &lis_len, &previous, &in_lis))
-		return (NULL);
 	i = 0;
 	while (i < size)
 	{
@@ -91,32 +84,6 @@ int	*calculate_lis_from_indices(int *indices, int size, int *lis_length)
 		in_lis[i] = 0;
 		i++;
 	}
-	i = 0;
-	while (i < size)
-	{
-		j = 0;
-		while (j < i)
-		{
-			if (indices[j] < indices[i])
-			{
-				if (lis_len[j] + 1 > lis_len[i])
-				{
-					lis_len[i] = lis_len[j] + 1;
-					previous[i] = j;
-				}
-			}
-			j++;
-		}
-		i++;
-	}
-	i = get_max_index(lis_len, size);
-	while (i != -1)
-	{
-		in_lis[i] = 1;
-		i = previous[i];
-	}
-	*lis_length = lis_len[get_max_index(lis_len, size)];
-	return (free(previous), free(lis_len), in_lis);
 }
 
 int	*extract_indices(t_stack *stack)
@@ -137,6 +104,61 @@ int	*extract_indices(t_stack *stack)
 		i++;
 	}
 	return (indices);
+}
+
+void	calculate_lis_lengths(int *indices, int *lis_len, int *previous, int size)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = 0;
+		while (j < i)
+		{
+			if (indices[j] < indices[i])
+			{
+				if (lis_len[j] + 1 > lis_len[i])
+				{
+					lis_len[i] = lis_len[j] + 1;
+					previous[i] = j;
+				}
+			}
+			j++;
+		}
+		i++;
+	}
+}
+
+void	mark_lis_elements(int *lis_len, int *previous, int *in_lis, int size)
+{
+	int	max_pos;
+
+	max_pos = get_max_index(lis_len, size);
+	while (max_pos != -1)
+	{
+		in_lis[max_pos] = 1;
+		max_pos = previous[max_pos];
+	}
+}
+
+int	*calculate_lis_from_indices(int *indices, int size, int *lis_length)
+{
+	int	*lis_len;
+	int	*previous;
+	int	*in_lis;
+
+	if (!alocate_arrays(size, &lis_len, &previous, &in_lis))
+		return (NULL);
+	
+	initialize_lis_arrays(lis_len, previous, in_lis, size);
+	calculate_lis_lengths(indices, lis_len, previous, size);
+	mark_lis_elements(lis_len, previous, in_lis, size);
+	
+	*lis_length = lis_len[get_max_index(lis_len, size)];
+	
+	return (free(previous), free(lis_len), in_lis);
 }
 
 int	*create_rotated_view(int *indices, int size, int rotation)
@@ -191,53 +213,82 @@ int	try_rotation(int *indices, int size, int rotation, int **out_in_lis)
 	*out_in_lis = in_lis;
 	return (lis_len);
 }
-
-void	find_best_rotation(t_stack *stack, int *best_rot, int **best_in_lis,
-		int *best_len)
+void	calculate_search_range(t_stack *stack, int *start, int *end)
 {
-	int	*indices;
 	int	zero_pos;
 	int	range;
-	int	start;
-	int	end;
-	int	rot;
+
+	zero_pos = find_index_zero_position(stack);
+	range = 10;
+	*start = zero_pos - range;
+	if (*start < 0)
+		*start = 0;
+	*end = zero_pos + range;
+	if (*end >= (int)stack->size)
+		*end = stack->size - 1;
+}
+
+void	try_one_rotation(int *indices, int size, int rot, t_rotation_data *data)
+{
 	int	*in_lis;
 	int	lis_len;
 
-	indices = extract_indices(stack);
-	if (!indices)
+	if (rot == 0)
 		return ;
-	*best_len = try_rotation(indices, stack->size, 0, best_in_lis);
-	*best_rot = 0;
-	zero_pos = find_index_zero_position(stack);
-	range = 10;
-	start = zero_pos - range;
-	if (start < 0)
-		start = 0;
-	end = zero_pos + range;
-	if (end >= (int)stack->size)
-		end = stack->size - 1;
+	lis_len = try_rotation(indices, size, rot, &in_lis);
+	if (lis_len > data->best_len)
+	{
+		data->best_len = lis_len;
+		data->best_rot = rot;
+		free(data->best_in_lis);
+		data->best_in_lis = in_lis;
+	}
+	else
+		free(in_lis);
+}
+
+void	search_rotations(int *indices, int size, int start, int end, t_rotation_data *data)
+{
+	int	rot;
+
 	rot = start;
 	while (rot <= end)
 	{
-		if (rot == 0)
-		{
-			rot++;
-			continue ;
-		}
-		lis_len = try_rotation(indices, stack->size, rot, &in_lis);
-		if (lis_len > *best_len)
-		{
-			*best_len = lis_len;
-			*best_rot = rot;
-			free(*best_in_lis);
-			*best_in_lis = in_lis;
-		}
-		else
-			free(in_lis);
+		try_one_rotation(indices, size, rot, data);
 		rot++;
 	}
+}
+void	find_best_rotation(t_stack *stack, int *best_rot, int **best_in_lis, int *best_len)
+{
+	int				*indices;
+	int				start;
+	int				end;
+	t_rotation_data	data;
+
+	indices = init_rotation_search(stack, best_in_lis, best_rot, best_len);
+	if (!indices)
+		return ;
+	data.best_len = *best_len;
+	data.best_rot = *best_rot;
+	data.best_in_lis = *best_in_lis;
+	calculate_search_range(stack, &start, &end);
+	search_rotations(indices, stack->size, start, end, &data);
+	*best_len = data.best_len;
+	*best_rot = data.best_rot;
+	*best_in_lis = data.best_in_lis;
 	free(indices);
+}
+
+int	*init_rotation_search(t_stack *stack, int **best_in_lis, int *best_rot, int *best_len)
+{
+	int	*indices;
+
+	indices = extract_indices(stack);
+	if (!indices)
+		return (NULL);
+	*best_len = try_rotation(indices, stack->size, 0, best_in_lis);
+	*best_rot = 0;
+	return (indices);
 }
 
 int	*get_circular_lis(t_stack *stack, int *lis_length, int *rotation_needed)

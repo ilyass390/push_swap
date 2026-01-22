@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/17 12:48:09 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/22 16:09:17 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,13 @@ typedef struct s_cost
 	int					total;
 	int					use_rr;
 }						t_cost;
+
+typedef struct s_rotation_data
+{
+	int	best_len;
+	int	best_rot;
+	int	*best_in_lis;
+}	t_rotation_data;
 
 int						is_valid(int ac, char *av[]);
 int						is_valid_string(char *str);

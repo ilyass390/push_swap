@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 18:17:20 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/17 19:28:04 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/20 20:18:20 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	test_sorted_and_sort(t_stack *stack_a)
+void	sort_cases(t_stack *stack_a)
 {
 	t_stack	*stack_b;
-	if (is_sorted(stack_a))
-	{
-		free_stacks(stack_a);
-		exit (0);
-	}
+	
 	if (stack_a->size == 2)
 	{
 		sort_2(stack_a);
@@ -88,7 +84,12 @@ int	main(int ac, char **av)
 	if (!stack_a)
 		return (0);
 	assign_indices(stack_a);
-	test_sorted_and_sort(stack_a);
+	if (is_sorted(stack_a))
+	{
+		free_stacks(stack_a);
+		exit (0);
+	}
+	sort_cases(stack_a);
 	sort_stack(stack_a);
 	return (0);
 }
