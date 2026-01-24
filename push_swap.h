@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/22 16:09:17 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/23 16:21:49 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,10 @@ typedef struct s_cost
 
 typedef struct s_rotation_data
 {
-	int	best_len;
-	int	best_rot;
-	int	*best_in_lis;
-}	t_rotation_data;
+	int					best_len;
+	int					best_rot;
+	int					*best_in_lis;
+}						t_rotation_data;
 
 int						is_valid(int ac, char *av[]);
 int						is_valid_string(char *str);
@@ -75,6 +75,12 @@ void					assign_indices(t_stack *stack);
 int						*alocate_arrays(size_t size, int **lis_len,
 							int **previous, int **in_lis);
 int						get_max_index(int *lis_len, int size);
+void					initialize_lis_arrays(int *lis_len, int *previous,
+							int *in_lis, int size);
+void					calculate_lis_lengths(int *indices, int *lis_len,
+							int *previous, int size);
+void					mark_lis_elements(int *lis_len, int *previous,
+							int *in_lis, int size);
 int						*calculate_lis_from_indices(int *indices, int size,
 							int *lis_length);
 int						*extract_indices(t_stack *stack);
@@ -83,27 +89,53 @@ int						*create_rotated_view(int *indices, int size,
 int						find_index_zero_position(t_stack *stack);
 int						try_rotation(int *indices, int size, int rotation,
 							int **out_in_lis);
+void					calculate_search_range(t_stack *stack, int *start,
+							int *end);
+void					try_one_rotation(int *indices, int size, int rot,
+							t_rotation_data *data);
+void					search_rotations(int *indices, int size, int start,
+							int end, t_rotation_data *data);
 void					find_best_rotation(t_stack *stack, int *best_rot,
 							int **best_in_lis, int *best_len);
+int						*init_rotation_search(t_stack *stack, int **best_in_lis,
+							int *best_rot, int *best_len);
 int						*get_circular_lis(t_stack *stack, int *lis_length,
 							int *rotation_needed);
+int						*build_lis_mark(t_stack *a, int *in_lis);
 void					push_non_lis_to_b(t_stack *a, t_stack *b,
 							int *lis_mark);
+t_element				*find_target_above(t_stack *a, int value);
+t_element				*find_min_element(t_stack *a);
+int						get_element_position(t_stack *a, t_element *target);
 int						find_target_position(t_stack *a, int value);
+int						calculate_cost_b(int pos_in_b, int size_b);
+int						calculate_cost_a(t_stack *a, int value);
+int						calculate_total_same_direction(int cost_a, int cost_b);
+int						calculate_total_different_direction(int cost_a,
+							int cost_b);
+void					set_cost_direction(t_cost *cost);
 t_cost					calculate_cost(t_stack *a, t_stack *b, int pos_in_b,
 							int value);
 int						find_cheapest_element(t_stack *a, t_stack *b,
 							t_cost *cheapest_cost);
+void					execute_rr(t_stack *a, t_stack *b, int *moves_a,
+							int *moves_b);
+void					execute_rrr(t_stack *a, t_stack *b, int *moves_a,
+							int *moves_b);
+void					execute_remaining_a(t_stack *a, int moves_a);
+void					execute_remaining_b(t_stack *b, int moves_b);
 void					execute_move(t_stack *a, t_stack *b, t_cost cost);
 void					push_all_back_to_a(t_stack *a, t_stack *b);
+int						find_min_position(t_stack *a);
+void					rotate_forward_to_pos(t_stack *a, int target_pos);
+void					rotate_backward_to_pos(t_stack *a, int target_pos);
 void					rotate_to_min(t_stack *a);
-void					sort_5(t_stack *a, t_stack *b);
-void					push_min_to_b(t_stack *a, t_stack *b);
-void					sort_3(t_stack *a);
-void					sort_2(t_stack *a);
 int						is_sorted(t_stack *a);
-int						*build_lis_mark(t_stack *a, int *in_lis);
-
+void					sort_2(t_stack *a);
+void					sort_3(t_stack *a);
+int						get_min_pos(t_stack *a);
+void					push_min_to_b(t_stack *a, t_stack *b);
+void					sort_5(t_stack *a, t_stack *b);
 t_stack					*create_stack(void);
 t_element				*create_element(int value);
 void					push_back(t_stack *stack, t_element *elem);

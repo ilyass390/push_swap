@@ -17,18 +17,18 @@
 void	sort_cases(t_stack *stack_a)
 {
 	t_stack	*stack_b;
-	
+
 	if (stack_a->size == 2)
 	{
 		sort_2(stack_a);
 		free_stacks(stack_a);
-		exit (0);
+		exit(0);
 	}
 	if (stack_a->size == 3)
 	{
 		sort_3(stack_a);
 		free_stacks(stack_a);
-		exit (0);
+		exit(0);
 	}
 	if (stack_a->size == 5)
 	{
@@ -36,7 +36,7 @@ void	sort_cases(t_stack *stack_a)
 		sort_5(stack_a, stack_b);
 		free_stacks(stack_a);
 		free_stacks(stack_b);
-		exit (0);
+		exit(0);
 	}
 }
 
@@ -87,7 +87,7 @@ int	main(int ac, char **av)
 	if (is_sorted(stack_a))
 	{
 		free_stacks(stack_a);
-		exit (0);
+		exit(0);
 	}
 	sort_cases(stack_a);
 	sort_stack(stack_a);

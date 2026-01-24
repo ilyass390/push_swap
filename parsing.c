@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/08 22:44:40 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/17 17:51:12 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/23 19:57:22 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	process_number(t_stack *stack, char *str, char **split)
 	if (!ft_atol(str, &res))
 	{
 		free_split(split);
+		free_stacks(stack);
 		error_exit();
 	}
 	if (check_duplicate(stack, res))

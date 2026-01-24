@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_functions2.c                                 :+:      :+:    :+:   */
+/*   stack_functions_2.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/17 17:49:07 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/17 17:49:58 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/24 17:19:07 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	rotate(t_stack *stack)
 	stack->last = first;
 	stack->first = second;
 }
+
 void	reverse_rotate(t_stack *stack)
 {
 	t_element	*last;
