@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 16:35:54 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:36:33 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/25 02:20:35 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,7 @@ void	find_best_rotation(t_stack *stack, int *best_rot, int **best_in_lis,
 		int *best_len)
 {
 	int				*indices;
-	int				start;
-	int				end;
+	t_range			range;
 	t_rotation_data	data;
 
 	indices = init_rotation_search(stack, best_in_lis, best_rot, best_len);
@@ -26,8 +25,8 @@ void	find_best_rotation(t_stack *stack, int *best_rot, int **best_in_lis,
 	data.best_len = *best_len;
 	data.best_rot = *best_rot;
 	data.best_in_lis = *best_in_lis;
-	calculate_search_range(stack, &start, &end);
-	search_rotations(indices, stack->size, start, end, &data);
+	range = calculate_search_range(stack);
+	search_rotations(indices, stack->size, range, &data);
 	*best_len = data.best_len;
 	*best_rot = data.best_rot;
 	*best_in_lis = data.best_in_lis;

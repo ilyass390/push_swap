@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part3.c                                       :+:      :+:    :+:   */
+/*   algo_part_3.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 16:35:15 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:35:21 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/25 02:20:18 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,21 @@ int	try_rotation(int *indices, int size, int rotation, int **out_in_lis)
 	return (lis_len);
 }
 
-void	calculate_search_range(t_stack *stack, int *start, int *end)
+t_range	calculate_search_range(t_stack *stack)
 {
-	int	zero_pos;
-	int	range;
+	t_range	range;
+	int		zero_pos;
+	int		search_width;
 
 	zero_pos = find_index_zero_position(stack);
-	range = 10;
-	*start = zero_pos - range;
-	if (*start < 0)
-		*start = 0;
-	*end = zero_pos + range;
-	if (*end >= (int)stack->size)
-		*end = stack->size - 1;
+	search_width = 10;
+	range.start = zero_pos - search_width;
+	if (range.start < 0)
+		range.start = 0;
+	range.end = zero_pos + search_width;
+	if (range.end >= (int)stack->size)
+		range.end = stack->size - 1;
+	return (range);
 }
 
 void	try_one_rotation(int *indices, int size, int rot, t_rotation_data *data)
@@ -63,13 +65,13 @@ void	try_one_rotation(int *indices, int size, int rot, t_rotation_data *data)
 		free(in_lis);
 }
 
-void	search_rotations(int *indices, int size, int start, int end,
+void	search_rotations(int *indices, int size, t_range range,
 		t_rotation_data *data)
 {
 	int	rot;
 
-	rot = start;
-	while (rot <= end)
+	rot = range.start;
+	while (rot <= range.end)
 	{
 		try_one_rotation(indices, size, rot, data);
 		rot++;

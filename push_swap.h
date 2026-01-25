@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/23 16:21:49 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/25 02:23:58 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,12 @@ typedef struct s_rotation_data
 	int					best_rot;
 	int					*best_in_lis;
 }						t_rotation_data;
+
+typedef struct s_range
+{
+	int					start;
+	int					end;
+}						t_range;
 
 int						is_valid(int ac, char *av[]);
 int						is_valid_string(char *str);
@@ -89,12 +95,11 @@ int						*create_rotated_view(int *indices, int size,
 int						find_index_zero_position(t_stack *stack);
 int						try_rotation(int *indices, int size, int rotation,
 							int **out_in_lis);
-void					calculate_search_range(t_stack *stack, int *start,
-							int *end);
+t_range					calculate_search_range(t_stack *stack);
 void					try_one_rotation(int *indices, int size, int rot,
 							t_rotation_data *data);
-void					search_rotations(int *indices, int size, int start,
-							int end, t_rotation_data *data);
+void					search_rotations(int *indices, int size, t_range range,
+							t_rotation_data *data);
 void					find_best_rotation(t_stack *stack, int *best_rot,
 							int **best_in_lis, int *best_len);
 int						*init_rotation_search(t_stack *stack, int **best_in_lis,

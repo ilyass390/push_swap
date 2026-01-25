@@ -6,11 +6,11 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:51:39 by iamessag          #+#    #+#             */
-/*   Updated: 2025/12/30 18:02:35 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/24 20:30:56 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static int	count_words(char const *s, char c)
 {
