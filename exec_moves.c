@@ -1,43 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part7.c                                       :+:      :+:    :+:   */
+/*   exec_moves.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 16:38:42 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:39:07 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/27 17:31:59 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	find_cheapest_element(t_stack *a, t_stack *b, t_cost *cheapest_cost)
-{
-	t_element	*tmp;
-	int			pos;
-	t_cost		cost;
-	int			cheapest_pos;
-
-	tmp = b->first;
-	pos = 0;
-	cheapest_pos = 0;
-	cheapest_cost->total = INT_MAX;
-	while (tmp)
-	{
-		cost = calculate_cost(a, b, pos, tmp->value);
-		if (cost.total < cheapest_cost->total
-			|| (cost.total == cheapest_cost->total && cost.use_rr != 0
-				&& cheapest_cost->use_rr == 0))
-		{
-			*cheapest_cost = cost;
-			cheapest_pos = pos;
-		}
-		tmp = tmp->next;
-		pos++;
-	}
-	return (cheapest_pos);
-}
 
 void	execute_rr(t_stack *a, t_stack *b, int *moves_a, int *moves_b)
 {
@@ -85,4 +58,20 @@ void	execute_remaining_b(t_stack *b, int moves_b)
 		rrb(b);
 		moves_b++;
 	}
+}
+
+void	execute_move(t_stack *a, t_stack *b, t_cost cost)
+{
+	int	moves_a;
+	int	moves_b;
+
+	moves_a = cost.cost_a;
+	moves_b = cost.cost_b;
+	if (cost.use_rr == 1)
+		execute_rr(a, b, &moves_a, &moves_b);
+	else if (cost.use_rr == -1)
+		execute_rrr(a, b, &moves_a, &moves_b);
+	execute_remaining_a(a, moves_a);
+	execute_remaining_b(b, moves_b);
+	pa(a, b);
 }

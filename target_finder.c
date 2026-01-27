@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part5.c                                       :+:      :+:    :+:   */
+/*   algo_part_5.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 16:37:19 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:37:50 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/27 17:22:52 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,15 +79,4 @@ int	find_target_position(t_stack *a, int value)
 	if (!target)
 		target = find_min_element(a);
 	return (get_element_position(a, target));
-}
-
-int	calculate_cost_b(int pos_in_b, int size_b)
-{
-	int	cost;
-
-	if (pos_in_b <= size_b / 2)
-		cost = pos_in_b;
-	else
-		cost = -(size_b - pos_in_b);
-	return (cost);
 }

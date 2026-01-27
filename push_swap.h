@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/27 16:39:28 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/25 02:23:58 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/27 17:33:55 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int						find_index_zero_position(t_stack *stack);
 int						try_rotation(int *indices, int size, int rotation,
 							int **out_in_lis);
 t_range					calculate_search_range(t_stack *stack);
-void					try_one_rotation(int *indices, int size, int rot,
+void					init_best_rotation(int *indices, int size, int rot,
 							t_rotation_data *data);
 void					search_rotations(int *indices, int size, t_range range,
 							t_rotation_data *data);

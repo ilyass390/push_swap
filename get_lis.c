@@ -1,16 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part2.c                                       :+:      :+:    :+:   */
+/*   get_lis.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/24 16:33:51 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:33:57 by iamessag         ###   ########.fr       */
+/*   Created: 2026/01/26 19:55:25 by iamessag          #+#    #+#             */
+/*   Updated: 2026/01/27 17:16:58 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	*calculate_lis_from_indices(int *indices, int size, int *lis_length)
+{
+	int	*lis_len;
+	int	*previous;
+	int	*in_lis;
+
+	if (!alocate_arrays(size, &lis_len, &previous, &in_lis))
+		return (NULL);
+	initialize_lis_arrays(lis_len, previous, in_lis, size);
+	calculate_lis_lengths(indices, lis_len, previous, size);
+	mark_lis_elements(lis_len, previous, in_lis, size);
+	*lis_length = lis_len[get_max_index(lis_len, size)];
+	return (free(previous), free(lis_len), in_lis);
+}
 
 void	calculate_lis_lengths(int *indices, int *lis_len, int *previous,
 		int size)
@@ -50,53 +65,14 @@ void	mark_lis_elements(int *lis_len, int *previous, int *in_lis, int size)
 	}
 }
 
-int	*calculate_lis_from_indices(int *indices, int size, int *lis_length)
+int	*get_circular_lis(t_stack *stack, int *lis_length, int *rotation_needed)
 {
-	int	*lis_len;
-	int	*previous;
 	int	*in_lis;
+	int	best_rotation;
+	int	best_len;
 
-	if (!alocate_arrays(size, &lis_len, &previous, &in_lis))
-		return (NULL);
-	initialize_lis_arrays(lis_len, previous, in_lis, size);
-	calculate_lis_lengths(indices, lis_len, previous, size);
-	mark_lis_elements(lis_len, previous, in_lis, size);
-	*lis_length = lis_len[get_max_index(lis_len, size)];
-	return (free(previous), free(lis_len), in_lis);
-}
-
-int	*create_rotated_view(int *indices, int size, int rotation)
-{
-	int	*rotated;
-	int	i;
-
-	rotated = malloc(sizeof(int) * size);
-	i = 0;
-	if (!rotated)
-	{
-		return (NULL);
-	}
-	while (i < size)
-	{
-		rotated[i] = indices[(i + rotation) % size];
-		i++;
-	}
-	return (rotated);
-}
-
-int	find_index_zero_position(t_stack *stack)
-{
-	t_element	*tmp;
-	int			pos;
-
-	tmp = stack->first;
-	pos = 0;
-	while (tmp)
-	{
-		if (tmp->index == 0)
-			return (pos);
-		tmp = tmp->next;
-		pos++;
-	}
-	return (0);
+	find_best_rotation(stack, &best_rotation, &in_lis, &best_len);
+	*lis_length = best_len;
+	*rotation_needed = best_rotation;
+	return (in_lis);
 }

@@ -1,31 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part_8.c                                      :+:      :+:    :+:   */
+/*   push_a_and_b.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/24 16:40:44 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:51:02 by iamessag         ###   ########.fr       */
+/*   Created: 2026/01/27 17:20:41 by iamessag          #+#    #+#             */
+/*   Updated: 2026/01/27 17:24:06 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	execute_move(t_stack *a, t_stack *b, t_cost cost)
+void	push_non_lis_to_b(t_stack *a, t_stack *b, int *lis_mark)
 {
-	int	moves_a;
-	int	moves_b;
+	int	size;
+	int	i;
+	int	mid;
 
-	moves_a = cost.cost_a;
-	moves_b = cost.cost_b;
-	if (cost.use_rr == 1)
-		execute_rr(a, b, &moves_a, &moves_b);
-	else if (cost.use_rr == -1)
-		execute_rrr(a, b, &moves_a, &moves_b);
-	execute_remaining_a(a, moves_a);
-	execute_remaining_b(b, moves_b);
-	pa(a, b);
+	size = a->size;
+	i = 0;
+	while (i < size)
+	{
+		mid = a->size / 2;
+		if (!lis_mark[a->first->index])
+		{
+			pb(a, b);
+			if (b->first->index < mid)
+				rb(b);
+		}
+		else
+			ra(a);
+		i++;
+	}
 }
 
 void	push_all_back_to_a(t_stack *a, t_stack *b)

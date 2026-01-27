@@ -6,7 +6,7 @@
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 18:17:20 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/20 20:18:20 by iamessag         ###   ########.fr       */
+/*   Updated: 2026/01/26 13:47:54 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	main(int ac, char **av)
 
 	stack_a = parse_and_fill_stack(ac, av);
 	if (!stack_a)
-		return (0);
+		return (1);
 	assign_indices(stack_a);
 	if (is_sorted(stack_a))
 	{

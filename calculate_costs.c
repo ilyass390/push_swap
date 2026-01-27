@@ -1,16 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo_part6.c                                       :+:      :+:    :+:   */
+/*   calculate_costs.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: iamessag <iamessag@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/24 16:38:13 by iamessag          #+#    #+#             */
-/*   Updated: 2026/01/24 16:38:18 by iamessag         ###   ########.fr       */
+/*   Created: 2026/01/27 17:22:21 by iamessag          #+#    #+#             */
+/*   Updated: 2026/01/27 17:23:36 by iamessag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	calculate_cost_b(int pos_in_b, int size_b)
+{
+	int	cost;
+
+	if (pos_in_b <= size_b / 2)
+		cost = pos_in_b;
+	else
+		cost = -(size_b - pos_in_b);
+	return (cost);
+}
 
 int	calculate_cost_a(t_stack *a, int value)
 {
